@@ -5,33 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For You</title>
 <style>
-  body{margin:0;height:100vh;display:flex;flex-direction:column;
-       align-items:center;justify-content:center;
-       background:#fff0f3;font-family:Georgia,serif}
-  .heart{width:160px;fill:#e0112b;opacity:0;transform:scale(.2);
-         animation:show 3s ease forwards, beat 1.2s ease-in-out 3s infinite}
-  @keyframes show{to{opacity:1;transform:scale(1)}}
+  body{margin:0;height:100vh;height:100dvh;background:#050409;overflow:hidden;
+       display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+  video{width:100%;height:100%;object-fit:contain}
+  button{position:fixed;inset:0;width:100%;border:0;background:#050409;
+         color:#ffd9e2;font:22px Georgia,serif}
+  span{display:block;font-size:90px;margin-bottom:16px;animation:beat 1.2s infinite}
   @keyframes beat{50%{transform:scale(1.12)}}
-  #text{margin-top:30px;font-size:26px;color:#c0102f;
-        text-align:center;padding:0 20px;min-height:40px}
 </style>
 </head>
 <body>
-  <svg class="heart" viewBox="0 0 24 24">
-    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-  </svg>
-  <div id="text"></div>
-
+<video id="v" src="video.mp4" playsinline preload="auto"></video>
+<button id="b"><span>🎁</span>A surprise for you, tap to open</button>
 <script>
-  const msg = "You are my favorite person";
-  const el = document.getElementById("text");
-  let i = 0;
-  setTimeout(function type(){
-    if (i < msg.length) {
-      el.textContent += msg[i++];
-      setTimeout(type, 110);
-    }
-  }, 2500);
+  const v=document.getElementById('v'),b=document.getElementById('b');
+  b.onclick=()=>{b.hidden=true;v.currentTime=0;v.play();};
+  v.onclick=()=>{if(v.ended){v.currentTime=0;v.play();}};
 </script>
 </body>
 </html>
