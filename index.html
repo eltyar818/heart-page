@@ -5,26 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For You</title>
 <style>
-  html,body{margin:0;height:100%;background:#000;overflow:hidden}
-  video{width:100%;height:100%;object-fit:contain;display:block}
-  #hint{position:fixed;top:14px;left:0;right:0;text-align:center;
-        color:#fff;font:14px sans-serif;opacity:.7;transition:opacity 1s}
+  body{margin:0;height:100vh;height:100dvh;background:#050409;overflow:hidden;
+       display:flex;align-items:center;justify-content:center;font-family:Georgia,serif}
+  video{width:100%;height:100%;object-fit:cover}
+  button{position:fixed;inset:0;width:100%;border:0;background:#050409;
+         color:#ffd9e2;font:22px Georgia,serif}
+  span{display:block;font-size:90px;margin-bottom:16px;animation:beat 1.2s infinite}
+  @keyframes beat{50%{transform:scale(1.12)}}
 </style>
 </head>
 <body>
-  <video id="v" src="flowers.mp4" autoplay muted playsinline></video>
-  <div id="hint">Tap for sound 🔊</div>
-
+<video id="v" src="video.mp4?v=4" playsinline preload="auto"></video>
+<button id="b"><span>🎁</span>A surprise for you, tap to open</button>
 <script>
-  const v = document.getElementById("v");
-  const hint = document.getElementById("hint");
-  v.play().catch(()=>{});
-  document.body.addEventListener("click", () => {
-    v.muted = false;
-    v.currentTime = 0;
-    v.play();
-    hint.style.opacity = 0;
-  }, { once: true });
+  const v=document.getElementById('v'),b=document.getElementById('b');
+  b.onclick=()=>{b.hidden=true;v.currentTime=0;v.play();};
+  v.onclick=()=>{if(v.ended){v.currentTime=0;v.play();}};
 </script>
 </body>
 </html>
